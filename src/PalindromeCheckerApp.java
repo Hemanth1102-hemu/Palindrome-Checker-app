@@ -1,32 +1,38 @@
- public class  PalindromeCheckerApp {
+class PalindromeChecker {
 
+    public boolean checkPalindrome(String word) {
 
-         public static void main(String[] args) {
+        int start = 0;
+        int end = word.length() - 1;
 
-             String text = "Never Odd Or Even";
+        while (start < end) {
 
-             String normalized = text.replaceAll("\\s+", "").toLowerCase();
+            if (word.charAt(start) != word.charAt(end)) {
+                return false;
+            }
 
-             boolean isPalindrome = true;
+            start++;
+            end--;
+        }
 
-             int start = 0;
-             int end = normalized.length() - 1;
+        return true;
+    }
+}
 
-             while (start < end) {
+public class PalindromeCheckerApp {
 
-                 if (normalized.charAt(start) != normalized.charAt(end)) {
-                     isPalindrome = false;
-                     break;
-                 }
+    public static void main(String[] args) {
 
-                 start++;
-                 end--;
-             }
+        String word = "radar";
 
-             if (isPalindrome) {
-                 System.out.println("\"" + text + "\" is a Palindrome (ignoring case and spaces).");
-             } else {
-                 System.out.println("\"" + text + "\" is NOT a Palindrome.");
-             }
-         }
-     }
+        PalindromeChecker checker = new PalindromeChecker();
+
+        boolean result = checker.checkPalindrome(word);
+
+        if (result) {
+            System.out.println(word + " is a Palindrome.");
+        } else {
+            System.out.println(word + " is NOT a Palindrome.");
+        }
+    }
+}
