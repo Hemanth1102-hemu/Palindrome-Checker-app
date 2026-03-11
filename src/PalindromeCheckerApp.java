@@ -1,46 +1,41 @@
- PalindromeCheckerApp {
-    import java.util.Queue;
+ public class  PalindromeCheckerApp {
+import java.util.Deque;
 import java.util.LinkedList;
-import java.util.Stack;
+         public class  PalindromeCheckerApp {
 
-     public class  PalindromeCheckerApp {
 
-         public static void main(String[] args) {
+             public static void main(String[] args) {
 
-             // String to check
-             String word = "level";
+                 // String to check
+                 String word = "racecar";
 
-             // Create Queue and Stack
-             Queue<Character> queue = new LinkedList<>();
-             Stack<Character> stack = new Stack<>();
+                 // Create Deque
+                 Deque<Character> deque = new LinkedList<>();
 
-             // Add characters to Queue and Stack
-             for (int i = 0; i < word.length(); i++) {
-                 char ch = word.charAt(i);
-                 queue.add(ch);      // Enqueue
-                 stack.push(ch);     // Push
-             }
+                 // Insert characters into deque
+                 for (int i = 0; i < word.length(); i++) {
+                     deque.addLast(word.charAt(i));
+                 }
 
-             boolean isPalindrome = true;
+                 boolean isPalindrome = true;
 
-             // Compare Queue dequeue with Stack pop
-             while (!queue.isEmpty()) {
+                 // Compare front and rear characters
+                 while (deque.size() > 1) {
 
-                 char fromQueue = queue.remove();  // Dequeue
-                 char fromStack = stack.pop();     // Pop
+                     char front = deque.removeFirst();
+                     char rear = deque.removeLast();
 
-                 if (fromQueue != fromStack) {
-                     isPalindrome = false;
-                     break;
+                     if (front != rear) {
+                         isPalindrome = false;
+                         break;
+                     }
+                 }
+
+                 // Print result
+                 if (isPalindrome) {
+                     System.out.println(word + " is a Palindrome.");
+                 } else {
+                     System.out.println(word + " is NOT a Palindrome.");
                  }
              }
-
-             // Print result
-             if (isPalindrome) {
-                 System.out.println(word + " is a Palindrome.");
-             } else {
-                 System.out.println(word + " is NOT a Palindrome.");
-             }
          }
-     }
- }
