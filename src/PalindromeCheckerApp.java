@@ -2,13 +2,24 @@ import java.util.Stack;
 import java.util.Deque;
 import java.util.LinkedList;
 
-interface PalindromeStrategy {
-    boolean checkPalindrome(String word);
-}
+public class PalindromeCheckerApp {
 
-class StackStrategy implements PalindromeStrategy {
+    public static boolean twoPointerCheck(String word) {
 
-    public boolean checkPalindrome(String word) {
+        int start = 0;
+        int end = word.length() - 1;
+
+        while (start < end) {
+            if (word.charAt(start) != word.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
+        }
+        return true;
+    }
+
+    public static boolean stackCheck(String word) {
 
         Stack<Character> stack = new Stack<>();
 
@@ -21,14 +32,10 @@ class StackStrategy implements PalindromeStrategy {
                 return false;
             }
         }
-
         return true;
     }
-}
 
-class DequeStrategy implements PalindromeStrategy {
-
-    public boolean checkPalindrome(String word) {
+    public static boolean dequeCheck(String word) {
 
         Deque<Character> deque = new LinkedList<>();
 
@@ -37,48 +44,32 @@ class DequeStrategy implements PalindromeStrategy {
         }
 
         while (deque.size() > 1) {
-
-            char front = deque.removeFirst();
-            char rear = deque.removeLast();
-
-            if (front != rear) {
+            if (deque.removeFirst() != deque.removeLast()) {
                 return false;
             }
         }
-
         return true;
     }
-}
-
-class PalindromeService {
-
-    private PalindromeStrategy strategy;
-
-    public PalindromeService(PalindromeStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public boolean check(String word) {
-        return strategy.checkPalindrome(word);
-    }
-}
-
-public class UseCase12PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        String word = "level";
+        String word = "racecar";
 
-        PalindromeStrategy strategy = new StackStrategy();
+        long start1 = System.nanoTime();
+        twoPointerCheck(word);
+        long end1 = System.nanoTime();
 
-        PalindromeService service = new PalindromeService(strategy);
+        long start2 = System.nanoTime();
+        stackCheck(word);
+        long end2 = System.nanoTime();
 
-        boolean result = service.check(word);
+        long start3 = System.nanoTime();
+        dequeCheck(word);
+        long end3 = System.nanoTime();
 
-        if (result) {
-            System.out.println(word + " is a Palindrome.");
-        } else {
-            System.out.println(word + " is NOT a Palindrome.");
-        }
+        System.out.println("Performance Comparison (nanoseconds):");
+        System.out.println("Two Pointer Method: " + (end1 - start1));
+        System.out.println("Stack Method: " + (end2 - start2));
+        System.out.println("Deque Method: " + (end3 - start3));
     }
 }
