@@ -1,31 +1,46 @@
+ PalindromeCheckerApp {
+    import java.util.Queue;
+import java.util.LinkedList;
 import java.util.Stack;
-public class PalindromeCheckerApp {
 
+     public class  PalindromeCheckerApp {
 
+         public static void main(String[] args) {
 
+             // String to check
+             String word = "level";
 
+             // Create Queue and Stack
+             Queue<Character> queue = new LinkedList<>();
+             Stack<Character> stack = new Stack<>();
 
-        public static void main(String[] args) {
+             // Add characters to Queue and Stack
+             for (int i = 0; i < word.length(); i++) {
+                 char ch = word.charAt(i);
+                 queue.add(ch);      // Enqueue
+                 stack.push(ch);     // Push
+             }
 
-            String word = "madam";
+             boolean isPalindrome = true;
 
-            Stack<Character> stack = new Stack<>();
+             // Compare Queue dequeue with Stack pop
+             while (!queue.isEmpty()) {
 
-            for (int i = 0; i < word.length(); i++) {
-                stack.push(word.charAt(i));
-            }
+                 char fromQueue = queue.remove();  // Dequeue
+                 char fromStack = stack.pop();     // Pop
 
-            String reversed = "";
+                 if (fromQueue != fromStack) {
+                     isPalindrome = false;
+                     break;
+                 }
+             }
 
-            while (!stack.isEmpty()) {
-                reversed = reversed + stack.pop();
-            }
-
-
-            if (word.equals(reversed)) {
-                System.out.println(word + " is a Palindrome.");
-            } else {
-                System.out.println(word + " is NOT a Palindrome.");
-            }
-        }
-    }
+             // Print result
+             if (isPalindrome) {
+                 System.out.println(word + " is a Palindrome.");
+             } else {
+                 System.out.println(word + " is NOT a Palindrome.");
+             }
+         }
+     }
+ }
