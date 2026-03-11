@@ -1,22 +1,37 @@
 public class PalindromeCheckerApp {
 
-    public static void main(String[] args) {
 
+        public static void main(String[] args) {
 
-        String original = "level";
+            // String to check
+            String word = "radar";
 
+            // Convert string to character array
+            char[] characters = word.toCharArray();
 
-        String reversed = "";
+            // Two pointers
+            int start = 0;
+            int end = characters.length - 1;
 
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed = reversed + original.charAt(i);
-        }
+            boolean isPalindrome = true;
 
+            // Compare characters from both ends
+            while (start < end) {
 
-        if (original.equals(reversed)) {
-            System.out.println(original + " is a Palindrome.");
-        } else {
-            System.out.println(original + " is NOT a Palindrome.");
+                if (characters[start] != characters[end]) {
+                    isPalindrome = false;
+                    break;
+                }
+
+                start++;
+                end--;
+            }
+
+            // Display result
+            if (isPalindrome) {
+                System.out.println(word + " is a Palindrome.");
+            } else {
+                System.out.println(word + " is NOT a Palindrome.");
+            }
         }
     }
-}
