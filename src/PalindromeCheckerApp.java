@@ -1,41 +1,69 @@
  public class  PalindromeCheckerApp {
-import java.util.Deque;
-import java.util.LinkedList;
-         public class  PalindromeCheckerApp {
 
 
-             public static void main(String[] args) {
+         static class Node {
+             char data;
+             Node next;
 
-                 // String to check
-                 String word = "racecar";
-
-                 // Create Deque
-                 Deque<Character> deque = new LinkedList<>();
-
-                 // Insert characters into deque
-                 for (int i = 0; i < word.length(); i++) {
-                     deque.addLast(word.charAt(i));
-                 }
-
-                 boolean isPalindrome = true;
-
-                 // Compare front and rear characters
-                 while (deque.size() > 1) {
-
-                     char front = deque.removeFirst();
-                     char rear = deque.removeLast();
-
-                     if (front != rear) {
-                         isPalindrome = false;
-                         break;
-                     }
-                 }
-
-                 // Print result
-                 if (isPalindrome) {
-                     System.out.println(word + " is a Palindrome.");
-                 } else {
-                     System.out.println(word + " is NOT a Palindrome.");
-                 }
+             Node(char data) {
+                 this.data = data;
+                 this.next = null;
              }
          }
+
+         public static boolean isPalindrome(Node head) {
+
+             if (head == null || head.next == null)
+                 return true;
+
+             Node slow = head;
+             Node fast = head;
+
+             while (fast.next != null && fast.next.next != null) {
+                 slow = slow.next;
+                 fast = fast.next.next;
+             }
+
+             Node prev = null;
+             Node current = slow.next;
+
+             while (current != null) {
+                 Node nextNode = current.next;
+                 current.next = prev;
+                 prev = current;
+                 current = nextNode;
+             }
+
+             Node firstHalf = head;
+             Node secondHalf = prev;
+
+             while (secondHalf != null) {
+                 if (firstHalf.data != secondHalf.data) {
+                     return false;
+                 }
+                 firstHalf = firstHalf.next;
+                 secondHalf = secondHalf.next;
+             }
+
+             return true;
+         }
+
+         public static void main(String[] args) {
+
+             String word = "level";
+
+             Node head = new Node(word.charAt(0));
+             Node current = head;
+
+             for (int i = 1; i < word.length(); i++) {
+                 current.next = new Node(word.charAt(i));
+                 current = current.next;
+             }
+
+             if (isPalindrome(head)) {
+                 System.out.println(word + " is a Palindrome.");
+             } else {
+                 System.out.println(word + " is NOT a Palindrome.");
+             }
+         }
+     }
