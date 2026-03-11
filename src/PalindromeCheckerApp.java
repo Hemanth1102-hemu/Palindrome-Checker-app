@@ -1,34 +1,28 @@
+import java.util.Stack;
 public class PalindromeCheckerApp {
+
+
+
 
 
         public static void main(String[] args) {
 
-            // String to check
-            String word = "radar";
+            String word = "madam";
 
-            // Convert string to character array
-            char[] characters = word.toCharArray();
+            Stack<Character> stack = new Stack<>();
 
-            // Two pointers
-            int start = 0;
-            int end = characters.length - 1;
-
-            boolean isPalindrome = true;
-
-            // Compare characters from both ends
-            while (start < end) {
-
-                if (characters[start] != characters[end]) {
-                    isPalindrome = false;
-                    break;
-                }
-
-                start++;
-                end--;
+            for (int i = 0; i < word.length(); i++) {
+                stack.push(word.charAt(i));
             }
 
-            // Display result
-            if (isPalindrome) {
+            String reversed = "";
+
+            while (!stack.isEmpty()) {
+                reversed = reversed + stack.pop();
+            }
+
+
+            if (word.equals(reversed)) {
                 System.out.println(word + " is a Palindrome.");
             } else {
                 System.out.println(word + " is NOT a Palindrome.");
